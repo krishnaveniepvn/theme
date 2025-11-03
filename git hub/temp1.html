@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save on UI Templates</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #e8eaf6 0%, #f3e5f5 100%);
+            padding: 60px 20px;
+            min-height: 100vh;
+        }
+
+        .container4{
+            max-width: 1200px;
+            margin: 0 auto;
+               font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #e8eaf6 0%, #f3e5f5 100%);
+            padding: 60px 20px;
+            min-height:60vh;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a237e;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            font-weight: 700;
+        }
+
+        .stats1-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .stat1-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat1-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+        }
+
+        .stat1-card:nth-child(1) .icon-wrapper {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .stat1-card:nth-child(2) .icon-wrapper {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .stat1-card:nth-child(3) .icon-wrapper {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .stat1-card:nth-child(4) .icon-wrapper {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .stat1-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a237e;
+            margin-bottom: 8px;
+        }
+
+        .stat1-label {
+            font-size: 1rem;
+            color: #424242;
+            font-weight: 500;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .mission-card {
+            background: white;
+            border-radius: 20px;
+            padding: 36px 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .mission-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            background: #e3f2fd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 32px;
+        }
+
+        .mission-card:nth-child(1) .mission-icon {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .mission-card:nth-child(2) .mission-icon {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .mission-card:nth-child(3) .mission-icon {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .mission-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a237e;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .mission-text {
+            font-size: 1rem;
+            color: #616161;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card, .mission-card {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container4">
+        <h1>Save on UI Templates</h1>
+        
+        <div class="stats1-grid">
+            <div class="stat1-card">
+                <div class="icon-wrapper">👥</div>
+                <div class="stat1-number">50K+</div>
+                <div class="stat1-label">Active Users</div>
+            </div>
+            
+            <div class="stat1-card">
+                <div class="icon-wrapper">📈</div>
+                <div class="stat1-number">2.5M+</div>
+                <div class="stat1-label">Downloads</div>
+            </div>
+            
+            <div class="stat1-card">
+                <div class="icon-wrapper">🏆</div>
+                <div class="stat1-number">15K+</div>
+                <div class="stat1-label">Products</div>
+            </div>
+            
+            <div class="stat1-card">
+                <div class="icon-wrapper">🌍</div>
+                <div class="stat1-number">150+</div>
+                <div class="stat1-label">Countries</div>
+            </div>
+        </div>
+
+        <div class="mission-grid">
+            <div class="mission-card">
+                <div class="mission-icon">🎯</div>
+                <h2 class="mission-title">Our Mission</h2>
+                <p class="mission-text">To democratize web design by providing high-quality, affordable templates and themes that empower creators to build stunning websites without barriers.</p>
+            </div>
+            
+            <div class="mission-card">
+                <div class="mission-icon">👁️</div>
+                <h2 class="mission-title">Our Vision</h2>
+                <p class="mission-text">To be the world's most trusted marketplace for web templates and themes, known for quality, innovation, and exceptional customer experience.</p>
+            </div>
+            
+            <div class="mission-card">
+                <div class="mission-icon">⚙️</div>
+                <h2 class="mission-title">Our Impact</h2>
+                <p class="mission-text">We've helped over 50,000 creators launch their websites, saving millions in development costs and countless hours of work.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

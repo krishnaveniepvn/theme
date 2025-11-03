@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Solutions for Modern Brands</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .hero-section {
+            position: relative;
+            min-height:70vh;
+            background-image: url('/temp.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            /* background: linear-gradient(135deg, #4a148c 0%, #6a1b9a 25%, #8e24aa 50%, #7b1fa2 75%, #4a148c 100%); */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(156, 39, 176, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(123, 31, 162, 0.3) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .float-item {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .float-item:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .float-item:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .float-item:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+
+        .float-item:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 30px;
+            animation: slideDown 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .badge-icon {
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: clamp(28px, 5vw, 56px);
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: clamp(32px, 6vw, 64px);
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            animation: slideUp 1s ease-out 0.5s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stats {
+            position: absolute;
+            top: 20%;
+            right: 15%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-radius: 20px;
+            color: #fff;
+            animation: fadeIn 1s ease-out 1s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .stats-number {
+            font-size: 42px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stats-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+            animation: scaleIn 1s ease-out 0.7s both;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .search-box {
+            display: flex;
+            background: #fff;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .search-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .search-icon {
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            color: #666;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 18px 10px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .search-input::placeholder {
+            color: #999;
+        }
+
+        .search-button {
+            background: linear-gradient(135deg, #7cb342 0%, #689f38 100%);
+            color: #fff;
+            border: none;
+            padding: 18px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-button:hover {
+            background: linear-gradient(135deg, #689f38 0%, #558b2f 100%);
+            transform: scale(1.05);
+        }
+
+     
+        @media (max-width: 768px) {
+            .stats {
+                top: 10%;
+                right: 5%;
+                padding: 15px 20px;
+            }
+
+            .stats-number {
+                font-size: 32px;
+            }
+
+            .creator-images {
+                gap: 10px;
+            }
+
+            .creator-card {
+                width: 150px;
+                height: 200px;
+            }
+
+            .search-button {
+                padding: 18px 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .creator-images {
+                display: none;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-button {
+                width: 100%;
+                border-radius: 0 0 50px 50px;
+            }
+        }
+        
+        .container4{
+            max-width: 1200px;
+            margin: 0 auto;
+               font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            /* background: linear-gradient(135deg, #e8eaf6 0%, #f3e5f5 100%); */
+            padding: 60px 20px;
+            min-height:60vh;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a237e;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            font-weight: 700;
+        }
+
+        .stats1-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .stat1-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat1-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+        }
+
+        .stat1-card:nth-child(1) .icon-wrapper {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .stat1-card:nth-child(2) .icon-wrapper {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .stat1-card:nth-child(3) .icon-wrapper {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .stat1-card:nth-child(4) .icon-wrapper {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .stat1-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a237e;
+            margin-bottom: 8px;
+        }
+
+        .stat1-label {
+            font-size: 1rem;
+            color: #424242;
+            font-weight: 500;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .mission-card {
+            background: white;
+            border-radius: 20px;
+            padding: 36px 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .mission-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            background: #e3f2fd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 32px;
+        }
+
+        .mission-card:nth-child(1) .mission-icon {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .mission-card:nth-child(2) .mission-icon {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .mission-card:nth-child(3) .mission-icon {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .mission-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a237e;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .mission-text {
+            font-size: 1rem;
+            color: #616161;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+
+            .stats1-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat1-card, .mission-card {
+                padding: 24px 20px;
+            }
+        }
+         .container5 {
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 60vh;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            color: #1e3a5f;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: #2c3e50;
+            font-size: 1.125rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .value-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1), 0 16px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .icon-wrapper1 {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, #d4e4f7 0%, #e8f2fc 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            stroke: #4a7ba7;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .value-card h3 {
+            color: #1e3a5f;
+            font-size: 1.375rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .value-card p {
+            color: #555;
+            font-size: 0.975rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .container6 {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header1 {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .header1 p {
+            font-size: 1.2em;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .team-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .team-info {
+            background: #1e3a8a;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .team-name {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .team-role {
+            font-size: 1em;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 300;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+         .cta-section {
+            padding: 60px 20px;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cta-card {
+            background: #2d2654;
+            border-radius: 16px;
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-card h1 {
+            color: white;
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .cta-card p {
+            color: #d1d1d1;
+            font-size: 18px;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #6cc24a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5da93d;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #2d2654;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background: #5b21b6;
+            color: white;
+            padding: 60px 40px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            font-family: 'Georgia', serif;
+            font-size: 32px;
+            font-style: italic;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #e5e5e5;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 15px;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5b21b6;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e5e5e5;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .cta-card h1 {
+                font-size: 32px;
+            }
+
+            .cta-card p {
+                font-size: 16px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .cta-card {
+                padding: 40px 25px;
+            }
+
+            .footer {
+                padding: 40px 25px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-section">
+        <div class="floating-elements">
+        </div>
+
+        <div class="stats">
+            <span class="stats-number">320+</span>
+            <span class="stats-label">Active Users</span>
+        </div>
+
+        <div class="hero-content">
+            <div class="badge">
+                <div class="badge-icon"></div>
+                <span>Since 2024</span>
+            </div>
+
+          
+            <h2>Empowering Creators Worldwide</h2>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <div class="search-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </div>
+                    <input type="text" class="search-input" placeholder="Search for WordPress, E-commerce...">
+                    <button class="search-button">Search</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div class="image-container">
+            <div class="creator-images">
+                <div class="creator-card"></div>
+                <div class="creator-card"></div>
+            </div>
+        </div> -->
+    </div>
+     <div class="container4">
+        <h1>Save on UI Templates</h1>
+        
+        <div class="stats1-grid">
+            <div class="stat1-card">
+                <div class="icon-wrapper">👥</div>
+                <div class="stat1-number">50K+</div>
+                <div class="stat1-label">Active Users</div>
+            </div>
+            
+            <div class="stat1-card">
+                <div class="icon-wrapper">📈</div>
+                <div class="stat1-number">2.5M+</div>
+                <div class="stat1-label">Downloads</div>
+            </div>
+            
+            <div class="stat1-card">
+                <div class="icon-wrapper">🏆</div>
+                <div class="stat1-number">15K+</div>
+                <div class="stat1-label">Products</div>
+            </div>
+            
+            <div class="stat1-card">
+                <div class="icon-wrapper">🌍</div>
+                <div class="stat1-number">150+</div>
+                <div class="stat1-label">Countries</div>
+            </div>
+        </div>
+
+        <div class="mission-grid">
+            <div class="mission-card">
+                <div class="mission-icon">🎯</div>
+                <h2 class="mission-title">Our Mission</h2>
+                <p class="mission-text">To democratize web design by providing high-quality, affordable templates and themes that empower creators to build stunning websites without barriers.</p>
+            </div>
+            
+            <div class="mission-card">
+                <div class="mission-icon">👁️</div>
+                <h2 class="mission-title">Our Vision</h2>
+                <p class="mission-text">To be the world's most trusted marketplace for web templates and themes, known for quality, innovation, and exceptional customer experience.</p>
+            </div>
+            
+            <div class="mission-card">
+                <div class="mission-icon">⚙️</div>
+                <h2 class="mission-title">Our Impact</h2>
+                <p class="mission-text">We've helped over 50,000 creators launch their websites, saving millions in development costs and countless hours of work.</p>
+            </div>
+        </div>
+    </div>
+     <div class="container5">
+        <div class="header">
+            <h1>Our Core Values</h1>
+            <p>The principles that guide everything we do</p>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="icon-wrapper1">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <circle cx="12" cy="12" r="6"/>
+                        <circle cx="12" cy="12" r="2"/>
+                    </svg>
+                </div>
+                <h3>Customer First</h3>
+                <p>Everything we do starts with our customers. We listen, adapt, and continuously improve to deliver the best experience.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="icon-wrapper1">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </div>
+                <h3>Quality Excellence</h3>
+                <p>We maintain the highest standards for every theme and template. Each product is carefully reviewed and tested.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="icon-wrapper1">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v6m0 6v6m8.66-13.66l-4.24 4.24m-4.84 4.84l-4.24 4.24m13.08-4.24l-4.24-4.24m-4.84-4.84l-4.24-4.24"/>
+                    </svg>
+                </div>
+                <h3>Innovation</h3>
+                <p>We stay ahead of design trends and technology to provide cutting-edge solutions for modern web development.</p>
+            </div>
+        </div>
+    </div>
+    <div class="container6">
+        <div class="header1">
+            <h1>Meet Our Team</h1>
+            <p>The passionate people behind the platform</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" alt="Sarah Johnson" class="team-image">
+                <div class="team-info">
+                    <div class="team-name">Sarah Johnson</div>
+                    <div class="team-role">CEO & Founder</div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" alt="Michael Chen" class="team-image">
+                <div class="team-info">
+                    <div class="team-name">Michael Chen</div>
+                    <div class="team-role">CTO</div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop" alt="Emily Rodriguez" class="team-image">
+                <div class="team-info">
+                    <div class="team-name">Emily Rodriguez</div>
+                    <div class="team-role">Head of Design</div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop" alt="David Martinez" class="team-image">
+                <div class="team-info">
+                    <div class="team-name">David Martinez</div>
+                    <div class="team-role">Lead Developer</div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop" alt="James Anderson" class="team-image">
+                <div class="team-info">
+                    <div class="team-name">James Anderson</div>
+                    <div class="team-role">Marketing Director</div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop" alt="Lisa Thompson" class="team-image">
+                <div class="team-info">
+                    <div class="team-name">Lisa Thompson</div>
+                    <div class="team-role">Product Manager</div>
+                </div>
+            </div>
+        </div>
+    </div>
+     <section class="cta-section">
+        <div class="cta-card">
+            <h1>Ready to Start Creating?</h1>
+            <p>Join thousands of designers and developers who trust our platform to build amazing websites. Get started today.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary">Browse Templates</a>
+                <a href="#" class="btn btn-secondary">Contact</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <div class="footer-logo">ThemeMarket</div>
+                <ul>
+                    <li><a href="#">All Items</a></li>
+                    <li><a href="#">WordPress Themes</a></li>
+                    <li><a href="#">HTML Templates</a></li>
+                    <li><a href="#">UI Templates</a></li>
+                    <li><a href="#">Plugins</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Forums</a></li>
+                    <li><a href="#">Contact Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">License Agreement</a></li>
+                </ul>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 ThemeMarket. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
